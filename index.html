@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenK - Tin tức công nghệ</title>
+    <link rel="icon" type="image/x-icon" href="media/genk.webp">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* RESET & CHUNG */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background-color: #f5f5f5; color: #333; line-height: 1.5; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 15px; }
+
+        /* HEADER */
+        .main-header { background-color: #000; height: 50px; position: sticky; top: 0; z-index: 9999; }
+        .header-content { display: flex; align-items: center; height: 100%; justify-content: space-between; }
+        
+        /* LOGO CHUẨN GENK */
+        .logo { 
+            font-size: 28px; font-weight: 900; font-family: Arial, sans-serif; color: #fff; 
+            display: flex; align-items: center; letter-spacing: -1px; 
+        }
+        .logo .k { 
+            background-color: #ff0000; color: #fff; padding: 0 6px; margin-left: 2px;
+            display: inline-block; height: 32px; line-height: 32px; border-radius: 2px; 
+        }
+
+        .nav-menu { display: flex; list-style: none; height: 100%; }
+        .nav-menu li a { color: #fff; font-size: 11px; font-weight: bold; padding: 0 10px; display: flex; align-items: center; height: 50px; transition: 0.3s; }
+        .nav-menu li a:hover { color: #e32; }
+
+        /* MEGA MENU 7 CỘT - CHỈ CHỈNH SỬA PHẦN NÀY */
+        .header-right { display: flex; align-items: center; gap: 20px; color: #fff; position: relative; }
+        .search-btn, .hamburger-btn { cursor: pointer; font-size: 18px; height: 50px; display: flex; align-items: center; }
+        .hamburger-wrapper:hover .mega-menu { display: block; }
+        .mega-menu {
+            display: none; position: absolute; top: 50px; right: -15px; width: 1050px;
+            background: #f4f4f4; color: #333; padding: 30px; border-top: 3px solid #e32;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .mega-grid { display: grid; grid-template-columns: repeat(5, 1fr) 140px 140px; gap: 20px; }
+        .mega-col h3 { font-size: 13px; color: #333; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-bottom: 10px; text-transform: uppercase; }
+        .mega-col h3 i { color: #e32; font-size: 10px; float: right; margin-top: 4px; }
+        .mega-col p { font-size: 12px; margin-bottom: 8px; color: #333; font-weight: bold; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .mega-col p i { color: #e32; font-size: 9px; }
+        .mega-col p:hover { color: #e32; }
+
+        /* CSS BÀI VIẾT BỔ SUNG */
+        .section-title { border-bottom: 2px solid #eee; margin: 25px 0 15px; display: flex; align-items: center; }
+        .section-title span { background: #e32; color: #fff; padding: 5px 15px; font-weight: bold; font-size: 14px; position: relative; }
+        .section-title span::after { content: ''; position: absolute; right: -10px; top: 0; border-left: 10px solid #e32; border-bottom: 27px solid transparent; }
+
+        .notable-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 30px; }
+        .notable-item img { width: 100%; border-radius: 4px; aspect-ratio: 16/9; object-fit: cover; }
+        .notable-item h4 { font-size: 13px; margin-top: 8px; line-height: 1.4; font-weight: bold; }
+
+        .category-block { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px; }
+        .cat-main img { width: 100%; border-radius: 4px; aspect-ratio: 16/10; object-fit: cover; }
+        .cat-main h3 { font-size: 18px; margin: 10px 0; color: #111; }
+        .cat-list ul { list-style: none; }
+        .cat-list li { padding: 10px 0; border-bottom: 1px dotted #ccc; font-size: 14px; font-weight: bold; }
+        .cat-list li:last-child { border: none; }
+
+        .main-content { background: #fff; padding-top: 20px; }
+        .news-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 25px; }
+        .big-news { margin-bottom: 30px; }
+        .big-news img { width: 100%; border-radius: 4px; }
+        .big-news h2 { font-size: 26px; margin: 15px 0; line-height: 1.3; }
+
+        .news-item-horizontal { display: flex; gap: 15px; margin-bottom: 25px; border-top: 1px solid #eee; padding-top: 20px; }
+        .news-item-horizontal img { width: 220px; height: 130px; object-fit: cover; border-radius: 4px; }
+        .news-item-horizontal h3 { font-size: 17px; margin-bottom: 8px; color: #111; }
+        .news-item-horizontal p { font-size: 13px; color: #666; }
+
+        .sidebar-title { border-left: 4px solid #e32; padding-left: 10px; margin-bottom: 15px; font-size: 16px; font-weight: bold; }
+        .sidebar-box { background: #fff; padding: 15px; margin-bottom: 25px; border: 1px solid #eee; }
+        .sidebar-item { display: flex; gap: 10px; margin-bottom: 15px; }
+        .sidebar-item img { width: 90px; height: 60px; object-fit: cover; border-radius: 2px; }
+        .sidebar-item h4 { font-size: 13px; line-height: 1.3; font-weight: bold; }
+
+        .main-footer { background-color: #1a1a1a; color: #999; padding: 40px 0; margin-top: 50px; font-size: 12px; border-top: 4px solid #e32; }
+        .footer-logo { font-size: 32px; font-weight: bold; color: #fff; font-style: italic; }
+        .footer-logo .k { background: #e32; padding: 0 5px; }
+        .footer-menu { display: flex; gap: 20px; border-top: 1px solid #333; border-bottom: 1px solid #333; padding: 15px 0; margin: 20px 0; flex-wrap: wrap; }
+        .footer-menu a { color: #fff; font-weight: bold; font-size: 11px; }
+        .footer-body { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; }
+        .chat-btn { display: inline-block; background: #0084ff; color: #fff; padding: 10px 20px; border-radius: 4px; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">GEN<span class="k">K</span></div>
+            <ul class="nav-menu">
+                <li><a href="#">MOBILE</a></li><li><a href="#">AI</a></li><li><a href="#">TIN ICT</a></li>
+                <li><a href="#">INTERNET</a></li><li><a href="#">KHÁM PHÁ</a></li><li><a href="#">XE</a></li>
+                <li><a href="#">APPS-GAME</a></li><li><a href="#">ĐỒ CHƠI SỐ</a></li>
+            </ul>
+            <div class="header-right">
+                <div class="search-btn"><i class="fas fa-search"></i></div>
+                <div class="hamburger-wrapper">
+                    <div class="hamburger-btn"><i class="fas fa-bars"></i></div>
+                    <div class="mega-menu">
+                        <div class="mega-grid">
+                            <div class="mega-col"><h3>MOBILE <i class="fas fa-chevron-right"></i></h3><p>Điện thoại</p><p>Máy tính bảng</p></div>
+                            <div class="mega-col"><h3>INTERNET <i class="fas fa-chevron-right"></i></h3><p>Digital Marketing</p></div>
+                            <div class="mega-col"><h3>KHÁM PHÁ <i class="fas fa-chevron-right"></i></h3><p>Vũ trụ</p></div>
+                            <div class="mega-col"><h3>TRÀ ĐÁ <i class="fas fa-chevron-right"></i></h3><p>Tản mạn</p></div>
+                            <div class="mega-col"><h3>BLOCKCHAIN <i class="fas fa-chevron-right"></i></h3><p>Tiền ảo</p></div>
+                            
+                            <div class="mega-col" style="border-left: 1px solid #ddd; padding-left: 15px;">
+                                <p>AI <i class="fas fa-chevron-right"></i></p>
+                                <p>TIN ICT <i class="fas fa-chevron-right"></i></p>
+                                <p>THỦ THUẬT <i class="fas fa-chevron-right"></i></p>
+                                <p>SỐNG <i class="fas fa-chevron-right"></i></p>
+                                <p style="color: #e32;">★ EMAGAZINE <i class="fas fa-chevron-right"></i></p>
+                            </div>
+                            <div class="mega-col" style="border-left: 1px solid #ddd; padding-left: 15px;">
+                                <p>APPS-GAME <i class="fas fa-chevron-right"></i></p>
+                                <p>ĐỒ CHƠI SỐ <i class="fas fa-chevron-right"></i></p>
+                                <p>GIA DỤNG <i class="fas fa-chevron-right"></i></p>
+                                <p>XE <i class="fas fa-chevron-right"></i></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="container news-grid">
+            
+            <div class="left-col">
+                <article class="big-news">
+                    <img src="media/claude.jpg" alt="AI News">
+                    <h2>Anthropic tung Opus 4.6: Claude với context 1 triệu token có thể chia việc cho cả "đội agent"</h2>
+                </article>
+
+                <div class="section-title"><span>ĐÁNG CHÚ Ý</span></div>
+                <div class="notable-grid">
+                    <div class="notable-item"><img src="media/mxh.jpg"><h4>Hết thời dùng Facebook miễn phí tại Châu Âu?</h4></div>
+                    <div class="notable-item"><img src="media/gg.webp"><h4>Alphabet đạt doanh thu kỷ lục 400 tỷ USD</h4></div>
+                    <div class="notable-item"><img src="media/gzl.webp"><h4>Godzilla và Kong: Đại chiến thủy quái</h4></div>
+                    <div class="notable-item"><img src="media/mac.jpg"><h4>MacBook dùng chip iPhone có thật không?</h4></div>
+                </div>
+
+                <div class="section-title"><span>MOBILE</span></div>
+                <div class="category-block">
+                    <div class="cat-main">
+                        <img src="media/ip.webp">
+                        <h3>3 mẫu iPhone có lượt bán online khủng tại Việt Nam: Giá dễ chịu, lương 5 triệu vẫn có thể “đu” được</h3>
+                        <p>iPhone không cần là đời mới nhất vẫn bán rất mạnh</p>
+                    </div>
+                    <div class="cat-list">
+                        <ul>
+                            <li>Trên tay Xiaomi 14 Ultra: Camera Leica cực khủng</li>
+                            <li>Samsung Galaxy S24 Series giảm giá sâu tại Việt Nam</li>
+                            <li>Oppo chính thức ra mắt dòng Reno mới với AI thông minh</li>
+                            <li>Bphone thế hệ mới bất ngờ lộ diện bản vẽ thiết kế</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="news-list">
+                    <div class="news-item-horizontal">
+                        <img src="media/zalo.webp">
+                        <div><h3>Thông báo tới hàng chục triệu người dùng Zalo: Thấy dấu hiệu này thì phải đổi mật khẩu ngay lập tức</h3><p>Người dùng Zalo cần hết sức cảnh giác và ghi nhớ các dấu hiệu sau để tránh bẫy lừa.</p></div>
+                    </div>
+                    <div class="news-item-horizontal">
+                        <img src="media/claude.webp">
+                        <div><h3>Trong khi nỗi lo về bong bóng AI chưa trở thành sự thật, sự phát triển của công nghệ này đang làm rung chuyển ngành công nghiệp phần mềm truyền thống.</p></div>
+                    </div>
+                    <div class="news-item-horizontal">
+                        <img src="media/valve.webp">
+                        <div><h3>Valve chính thức đưa ra thông báo về 3 thiết bị sắp ra mắt, giữa lúc giá linh kiện đang "sốt như vàng"</h3><p>Valve khiến người hâm mộ vững tâm hơn với bài đăng mới.</p></div>
+                    </div>
+                    <div class="news-item-horizontal">
+                        <img src="media/nvidia.webp">
+                        <div><h3>Lần đầu tiên không làm điều này trong 30 năm, NVIDIA không còn là công ty dành cho game thủ</h3><p>Không những hoãn ra mắt sản phẩm mới, các GPU RTX 50 series của NVIDIA còn bị cắt giảm sản lượng.</p></div>
+                    </div>
+                </div>
+
+                <div class="section-title"><span>INTERNET</span></div>
+                <div class="category-block">
+                    <div class="cat-main">
+                        <img src="media/biển.webp">
+                        <h3>Cáp quang biển lại gặp sự cố: Internet đi quốc tế bị ảnh hưởng</h3>
+                        <p>Hiện tại đơn vị vận hành đang nỗ lực khắc phục trong thời gian sớm nhất.</p>
+                    </div>
+                    <div class="cat-list">
+                        <ul>
+                            <li>TikTok đối mặt với lệnh cấm mới tại thị trường Mỹ</li>
+                            <li>Threads đạt 200 triệu người dùng chỉ sau thời gian ngắn</li>
+                            <li>Youtube thắt chặt chính sách chặn các trình quảng cáo</li>
+                            <li>Sự trỗi dậy của các nền tảng mạng xã hội phi tập trung</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="right-col">
+                <div class="sidebar-box">
+                    <div class="sidebar-title">ĐỌC NHIỀU</div>
+                    <div class="sidebar-item"><img src="media/openai.webp"><h4>OpenAI âm thầm bắt tay đối thủ Nvidia</h4></div>
+                    <div class="sidebar-item"><img src="media/xiaomi.webp"><h4>Trên tay Xiaomi pin 9.000mAh cực khủng</h4></div>
+                    <div class="sidebar-item"><img src="media/gift.webp"><h4>“Tết mang quà về cho mẹ” với những món đồ công nghệ xịn xò lại đang có giá tốt này</h4></div>
+                </div>
+
+                <div class="sidebar-box">
+                    <div class="sidebar-title">DÀNH RIÊNG CHO BẠN</div>
+                    <div class="sidebar-item"><img src="media/asus.webp"><h4>Tinh hoa của 20 năm đổi mới không ngừng của ASUS ROG quy tụ trong những mẫu laptop này đây</h4></div>
+                    <div class="sidebar-item"><img src="media/chip.webp"><h4>Trung Quốc thành ông lớn chip nhớ bất đắc dĩ, hàng loạt hãng PC toàn cầu đổ xô đến tìm mua</h4></div>
+                </div>
+
+                <div class="sidebar-box" style="background:#f9f9f9;">
+                    <div class="sidebar-title">TIÊU ĐIỂM</div>
+                    <p style="padding:10px 0; border-bottom:1px solid #ddd; font-size:13px; font-weight:bold;">Elon Musk tuyên bố đưa người lên sao Hỏa vào năm 2030</p>
+                    <p style="padding:10px 0; border-bottom:1px solid #ddd; font-size:13px; font-weight:bold;">Sự thật về chip não Neuralink vừa cấy thành công</p>
+                    <p style="padding:10px 0; font-size:13px; font-weight:bold;">Apple Vision Pro ra mắt phiên bản giá rẻ tại Việt Nam</p>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-logo">GEN<span class="k">K</span></div>
+                <div class="footer-tagline">TRANG THÔNG TIN ĐIỆN TỬ TỔNG HỢP</div>
+            </div>
+            <nav class="footer-menu">
+                <a href="#">MOBILE</a><a href="#">TIN ICT</a><a href="#">INTERNET</a><a href="#">KHÁM PHÁ</a><a href="#">THỦ THUẬT</a><a href="#">APPS-GAME</a>
+            </nav>
+            <div class="footer-body">
+                <div class="footer-left">
+                    <p>Chịu trách nhiệm quản lý nội dung: Bà Nguyễn Bích Minh</p>
+                    <p><strong>TRỤ SỞ HÀ NỘI:</strong> Tầng 22, Center Building, Hapulico Complex, Số 01 Nguyễn Huy Tưởng, Hà Nội</p>
+                    <p>© Copyright 2010 - 2026 - <strong>Công ty Cổ phần VCCorp</strong></p>
+                </div>
+                <div class="footer-right">
+                    <h3>LIÊN HỆ QUẢNG CÁO</h3>
+                    <p>Hotline: 02473007108</p>
+                    <a href="#" class="chat-btn"><i class="fab fa-facebook-messenger"></i> CHAT VỚI TƯ VẤN VIÊN</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
